@@ -1,0 +1,59 @@
+{
+  "name": "mailforge",
+  "version": "1.0.0",
+  "description": "⚡ MailForge - Lightweight Open-Source Drag-and-Drop Email Template Editor Engine | 轻量级开源拖拽式邮件模板编辑器引擎",
+  "main": "dist/index.js",
+  "module": "dist/index.mjs",
+  "types": "dist/index.d.ts",
+  "bin": {
+    "mailforge": "dist/cli.js"
+  },
+  "exports": {
+    ".": {
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    },
+    "./styles": "./dist/styles/editor.css"
+  },
+  "scripts": {
+    "build": "tsup src/index.ts src/cli.ts --format cjs,esm --dts --out-dir dist --minify",
+    "dev": "tsup src/index.ts src/cli.ts --format cjs,esm --dts --out-dir dist --watch",
+    "demo": "npx http-server demo -p 3000 -o",
+    "test": "node --experimental-vm-modules node_modules/.bin/vitest run",
+    "test:watch": "node --experimental-vm-modules node_modules/.bin/vitest",
+    "lint": "tsc --noEmit",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "email",
+    "template",
+    "editor",
+    "drag-and-drop",
+    "mjml",
+    "email-builder",
+    "newsletter",
+    "marketing",
+    "mailforge"
+  ],
+  "author": "MailForge Contributors",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/gitstq/MailForge"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=16.0.0"
+  },
+  "devDependencies": {
+    "tsup": "^8.0.0",
+    "typescript": "^5.3.0",
+    "vitest": "^1.2.0",
+    "@types/node": "^20.11.0"
+  }
+}

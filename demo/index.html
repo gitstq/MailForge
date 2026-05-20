@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MailForge - Demo</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Segoe UI', -apple-system, sans-serif; }
+  </style>
+</head>
+<body>
+  <mailforge-editor></mailforge-editor>
+  <script type="module">
+    import { MailForgeEditor } from './dist/index.mjs';
+    // The editor is already registered as a custom element
+    // You can also use the API:
+    // const editor = document.querySelector('mailforge-editor');
+    // editor.loadPreset('welcome');
+  </script>
+</body>
+</html>
